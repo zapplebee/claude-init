@@ -1,0 +1,21 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "==> Creating claude user..."
+bash "$SCRIPT_DIR/make-claude-user.sh"
+
+echo "==> Installing Docker..."
+bash "$SCRIPT_DIR/install-docker.sh"
+
+echo "==> Testing Docker..."
+bash "$SCRIPT_DIR/test-docker.sh"
+
+echo "==> Installing tmux..."
+bash "$SCRIPT_DIR/install-tmux.sh"
+
+echo ""
+echo "Setup complete."
+echo "  - Log out and back in (or run 'newgrp docker') to use Docker as zac without sudo."
+echo "  - Run 'tailscale up' and follow the auth URL to join your Tailscale network."
