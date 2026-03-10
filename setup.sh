@@ -1,12 +1,24 @@
 #!/bin/bash
 set -e
 
-# Bootstrap: install Bun, then hand off to TypeScript
-if ! command -v bun &>/dev/null; then
-  echo "==> Installing Bun..."
-  curl -fsSL https://bun.sh/install | bash
-  export PATH="$HOME/.bun/bin:$PATH"
-fi
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "==> Running setup..."
-bun run "$(dirname "$0")/setup.ts"
+echo "==> Creating claude user..."
+bash "$SCRIPT_DIR/make-claude-user.sh"
+
+echo "==> Installing build tools and Bun..."
+bash "$SCRIPT_DIR/install-build-tools.sh"
+
+echo "==> Installing Docker..."
+bash "$SCRIPT_DIR/install-docker.sh"
+
+echo "==> Installing tmux..."
+bash "$SCRIPT_DIR/install-tmux.sh"
+
+echo "==> Testing Docker..."
+bash "$SCRIPT_DIR/test-docker.sh"
+
+echo ""
+echo "Setup complete."
+echo "  - Log out and back in (or run 'newgrp docker') to use Docker as zac without sudo."
+echo "  - Run 'tailscale up' and follow the auth URL to join your Tailscale network."
