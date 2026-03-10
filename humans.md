@@ -13,7 +13,7 @@ cd claude-init
 sudo bash setup.sh
 ```
 
-This creates the `claude` user, installs Docker and tmux, and runs a quick smoke test.
+This configures automatic updates, creates the `claude` user, installs build tools, Bun, Docker, and tmux, and runs a quick smoke test.
 
 ## 3. Authenticate Tailscale
 

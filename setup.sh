@@ -3,6 +3,9 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+echo "==> Configuring unattended-upgrades..."
+bash "$SCRIPT_DIR/install-unattended-upgrades.sh"
+
 echo "==> Creating claude user..."
 bash "$SCRIPT_DIR/make-claude-user.sh"
 
